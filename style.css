@@ -1,0 +1,176 @@
+.site-footer {
+    background-color: #1a1a1a; 
+    color: white;
+}
+a{
+    text-decoration: none;
+}
+.site-footer .footer-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-footer .footer-link:hover {
+    color: #2A43EA; 
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .site-footer .col-6 {
+        margin-bottom: 15px; 
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .navbar-brand img {
+    max-height: 70px;
+    margin-right: 10px;
+}
+
+.navbar-collapse {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.navbar-nav .nav-link {
+    margin-left: 10px;
+}
+
+select#lang {
+    margin-left: 10px;
+}
+
+.ruyxat {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+}
+
+.emaktab-card .card-header {
+    background-color: #2A43EA;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    padding: 0 20px;
+    font-size: 18px;
+    border-radius: 8px 8px 0 0;
+}
+
+.emaktab-card .card-body input {
+    width: 100%;
+    margin-bottom: 15px;
+    max-width: 100%;
+}
+
+.em-btn {
+    width: 100%;
+    max-width: 400px;
+    height: 50px;
+    background-color: rgb(134, 213, 134);
+    border: 1px solid rgb(134, 213, 134);
+    border-radius: 5px;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.text-end a {
+    font-size: 14px;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.text-end a:hover {
+    color: #2A43EA;
+    text-decoration: underline;
+}
+
+.site-footer {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 40px 0;
+}
+
+.site-footer .footer-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-footer .footer-link:hover {
+    color: #2A43EA;
+    text-decoration: underline;
+}
+
+@media (max-width: 992px) {
+    .ruyxat {
+        width: 95%;
+    }
+    .emaktab-card .card-header {
+        flex-direction: column;
+        height: auto;
+        text-align: center;
+        padding: 10px;
+        gap: 5px;
+    }
+    .text-end {
+        text-align: center;
+        margin-top: 10px;
+    }
+    .navbar .container-fluid {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .navbar-collapse {
+        justify-content: flex-start;
+    }
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+    .navbar-nav .nav-link {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    select#lang {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .em-btn {
+        font-size: 18px;
+        height: 45px;
+    }
+    .emaktab-card .card-body input {
+        font-size: 14px;
+    }
+    .site-footer .row > div {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+

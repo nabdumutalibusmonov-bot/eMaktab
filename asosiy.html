@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .top-banner {
+            background-color: #f4c542;
+            height: 12px;
+            width: 100%;
+        }
+
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 70px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0088cc;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-menu {
+            background: linear-gradient(to right, #0088cc, #0066aa);
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-items {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-items li {
+            padding: 15px 20px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-items li:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .nav-items li.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .ratings-btn {
+            background-color: #6b4c9a;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 5px 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .secondary-nav {
+            background-color: white;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .secondary-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+
+        .secondary-nav-container a {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .student-profile {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #c3c3c3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .profile-info h3 {
+            color: #0088cc;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .date-badge {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, #ff9933, #ff7700);
+            padding: 5px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .subject-card.full-score {
+            background: linear-gradient(135deg, #88cc00, #66aa00);
+        }
+
+        .subject-score {
+            font-size: 32px;
+            font-weight: bold;
+     
+        }
+
+        .subject-name {
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .subject-description {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .action-button {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+
+        .action-button:hover {
+            background-color: #f5f5f5;
+        }
+
+        .action-button.primary {
+            background: linear-gradient(135deg, #ffcc00, #ffaa00);
+            border: none;
+            color: white;
+            font-weight: bold;
+            justify-content: center;
+        }
+
+        .schedule {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .schedule h4 {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .lesson-item {
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .lesson-number {
+            font-weight: bold;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .lesson-time {
+            color: #0088cc;
+            font-size: 12px;
+        }
+
+        .lesson-subject {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .lesson-description {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .post-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+
+        .post-author-info h4 {
+            font-size: 14px;
+            color: #0088cc;
+            margin-bottom: 3px;
+        }
+
+        .post-author-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .post-content {
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-text"><img src="https://upload.wikimedia.org/wikipedia/uz/2/2a/EMaktab_platformasi_logotipi.png"  alt=""></div>
+            </div>
+            <div class="header-right">
+                 <select id="lang" name="lang" onchange="console.log(this.value)" style="border: none;">
+  <option value="uz">UZB</option>
+  <option value="ru">RU</option>
+  <option value="en">ENG</option>
+</select>
+                <span> Abduxakimov E</span>
+                <span> <a href="kirish.html">Chiqish</a></span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-menu">
+        <div class="nav-container">
+            <ul class="nav-items" id="navItems">
+                <li>Talim</li>
+                <li >Muloqot</li>
+                <li>Ilovalar</li>
+            </ul>
+        </div>
+    </nav>
+    <div class="secondary-nav">
+        <div class="secondary-nav-container">
+            <a href="#">Mening maktabim</a>
+            <a href="#">Mening sinfim</a>
+            <a href="#">Kundalik</a>
+            <a href="#">Dars jadvali</a>
+            <a href="#">Uy-vazifasi</a>
+            <a href="#">Chatlar</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <aside class="student-profile">
+            <div class="profile-header">
+                <div class="avatar">AE</div>
+                <div class="profile-info">
+                    <h3>Abduxakimov Exromiddin</h3>
+                    <p>11-B 63-sonli umumiy o'rta talim maktabi</p>
+                </div>
+            </div>
+
+            
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-score">4</div>
+                    <div class="subject-name">Kimyo</div>
+                    <div class="subject-description">12-dekabr</div>
+                </div>
+                <div class="subject-card full-score">
+                    <div class="subject-score">5</div>
+                    <div class="subject-name">Jismoniy tarbiya</div>
+                    <div class="subject-description">12-dekabr</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-score">3</div>
+                    <div class="subject-name">Ingilis tili</div>
+                    <div class="subject-description">12-dekabr</div>
+                </div>
+                <div class="subject-card full-score">
+                    <div class="subject-score">5</div>
+                    <div class="subject-name">Jahon tarixi</div>
+                    <div class="subject-description">10-dekabr</div>
+                </div>
+            </div>
+
+            <div class="date-badge">
+                shanba 13-dekabr
+            </div>
+
+            <div class="schedule">
+                <h4>15-dekabr Dushanba</h4>
+                
+                <div class="lesson-item">
+                    <div class="lesson-header">
+                        <span class="lesson-number">1-soat</span>
+                        <span class="lesson-time">8:00 - 8:45 ›</span>
+                    </div>
+                    <div class="lesson-subject">o'zbekiston tarixi</div>
+                    <div class="lesson-description">misr</div>
+                </div>
+
+                <div class="lesson-item">
+                    <div class="lesson-header">
+                        <span class="lesson-number">2 soat</span>
+                        <span class="lesson-time">8:50 - 9:35 ›</span>
+                    </div>
+                    <div class="lesson-subject">algebra</div>
+                    <div class="lesson-description">218-220-misollar</div>
+                </div>
+
+                <div class="lesson-item">
+                    <div class="lesson-header">
+                        <span class="lesson-number">3 УРОК</span>
+                        <span class="lesson-time">9:40 - 10:25 ›</span>
+                    </div>
+                    <div class="lesson-subject">Geometriya</div>
+                    <div class="lesson-description">Amaliy mashg'ulot</div>
+                </div>
+
+                <div class="lesson-item">
+                    <div class="lesson-header">
+                        <span class="lesson-number">4 soat</span>
+                        <span class="lesson-time">10:35 - 11:20 ›</span>
+                    </div>
+                    <div class="lesson-subject">Fizika</div>
+                    <div class="lesson-description">Tezlik</div>
+                </div>
+                <div class="lesson-item">
+                    <div class="lesson-header">
+                        <span class="lesson-number">5 soat</span>
+                        <span class="lesson-time">11:25 - 12:10 ›</span>
+                    </div>
+                    <div class="lesson-subject">Kimyo</div>
+                    <div class="lesson-description">nazorat ishi</div>
+                </div>
+            </div>
+
+     
+
+            <div class="app-store-section">
+                <h4>eMaktab platformasi</h4>
+                <div class="app-store-buttons">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                </div>
+            </div>
+        </aside>
+        <main class="news-feed">
+            <article class="post-card">
+                <div class="post-header">
+                    <img class="post-avatar" src="https://static.emaktab.uz/images/posts/news_student.png" alt="">
+                    <div class="post-author-info">
+                        <h4>eMaktab o'quvchilari uchun yangilik</h4>
+                    </div>
+                </div>
+                <h4>🗓 Хотите, чтобы каникулы прошли с пользой, интересно — <br>и с подарками?</h4><br>
+                <h5>Встречайте совместный проект eMaktab x AQLVOY!</h5><br>
+                <h5>🎬 С 3 по 9 ноября запускается серия образовательных мультфильмов для школьников!</h5><br>
+                <h5>Каждый день:</h5><br>
+                <h5>✔️ 2 новые серии в определённое время;</h5><br>
+                <h5>✔️ 1 серия = 1 урок = 1 задание;</h5> <br>
+                <h5>✔️А в конце — конкурс с призами!</h5><br>
+                <h5>Чтобы перейти к заданиям, сканируйте QR...</h5><br>
+                <img class="post-image" src="https://attachments.emaktab.uz/api/file/48d1d87f-1f13-4aaa-9ce4-cd9056dcf855.png" alt="School event">
+                <div class="post-footer">
+                    <div class="post-stats">
+                    </div>
+                </div>
+            </article>
+            <article class="post-card">
+                <div class="post-header">
+                    <img class="post-avatar" src="https://static.emaktab.uz/images/posts/news_student.png" alt="">
+                    <div class="post-author-info">
+                        <h4>63-sonli maktab</h4>
+                    </div>
+                </div>
+                <img class="post-image" src="https://attachments.emaktab.uz/api/file/48d1d87f-1f13-4aaa-9ce4-cd9056dcf855.png" alt="School event">
+                <div class="post-footer">
+                    <div class="post-stats">
+                    </div>
+                </div>
+            </article>
+            <article class="post-card">
+                <div class="post-header">
+                    <img class="post-avatar" src="https://static.emaktab.uz/images/posts/news_student.png" alt="Avatar">
+                    <div class="post-author-info">
+                        <h4>63-sonli maktab</h4>
+                    </div>
+                </div>
+                <img class="post-image" src="https://attachments.emaktab.uz/api/file/d44df7bd-c828-4452-a47f-ea149b2f36b0.png" alt="English Challenge">
+                <div class="post-footer">
+                    <div class="post-stats">
+                    </div>
+                </div>
+                <div class="comments-section">
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navItems = document.getElementById('navItems');
+            navItems.classList.toggle('active');
+        }
+        document.addEventListener('click', function(event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const navItems = document.getElementById('navItems');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!navMenu.contains(event.target) && navItems.classList.contains('active')) {
+                navItems.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('.nav-items li').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-items li').forEach(li => li.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.post-card, .lesson-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(element);
+        });
+        function toggleLike(button) {
+            button.classList.toggle('liked');
+            const likeCount = button.querySelector('.like-count');
+            let count = parseInt(likeCount.textContent);
+            likeCount.textContent = button.classList.contains('liked') ? count + 1 : count - 1;
+        }
+
+        console.log('Maktab Platform Loaded Successfully! 🎓');
+    </script>
+</body>
+</html>
